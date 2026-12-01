@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Breathe: guided breathing</title>
+  <meta name="description" content="Guided breathing to calm down, focus, or fall asleep. Box, 4-7-8, coherent and custom patterns. Works offline, no account.">
+  <meta name="theme-color" content="#dbe7e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1a26" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Breathe">
+  <meta property="og:description" content="Guided breathing to calm down, focus, or fall asleep.">
+  <meta property="og:url" content="https://hsnatbnc.github.io/breathe/">
+  <meta property="og:image" content="https://hsnatbnc.github.io/breathe/icons/icon-512.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Breathe">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <span class="sky__a"></span>
+    <span class="sky__b"></span>
+    <span class="sky__c"></span>
+    <span class="sky__veil"></span>
+  </div>
+
+  <main class="app" id="app" data-mode="idle">
+    <header class="top">
+      <h1 class="brand">Breathe</h1>
+      <p class="stats" id="stats">No sessions yet</p>
+      <p class="hud" id="hudTime" aria-label="Time">3:00 left</p>
+      <p class="hud hud--right" id="hudCycle">Breath 1</p>
+    </header>
+
+    <section class="stage-wrap" aria-label="Breathing guide">
+      <div class="stage" id="stage" data-phase="in">
+        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="ring__track" cx="50" cy="50" r="48"></circle>
+          <circle class="ring__bar" id="ringBar" cx="50" cy="50" r="48" pathLength="100"></circle>
+        </svg>
+        <div class="orb" aria-hidden="true">
+          <span class="orb__halo"></span>
+          <span class="orb__ripple orb__ripple--far"></span>
+          <span class="orb__ripple"></span>
+          <span class="orb__core"></span>
+        </div>
+        <div class="readout">
+          <p class="phase" id="phase" aria-live="polite"></p>
+          <p class="count" id="count" aria-hidden="true"></p>
+        </div>
+      </div>
+
+      <div class="intro" id="intro">
+        <h2 class="intro__name" id="introName">Box breathing</h2>
+        <p class="intro__rhythm" id="introRhythm">In 4s, hold 4s, out 4s, hold 4s</p>
+        <button type="button" class="link" id="infoBtn" aria-haspopup="dialog">What it’s for</button>
+      </div>
+    </section>
+
+    <section class="setup" id="setup" aria-label="Session settings">
+      <div class="picker" id="picker" role="radiogroup" aria-label="Breathing pattern"></div>
+
+      <div class="custom" id="custom" hidden>
+        <p class="custom__hint">Seconds for each part of the breath. Set a hold to 0 to skip it.</p>
+        <div class="custom__grid" id="customGrid"></div>
+      </div>
+
+      <div class="row">
+        <span class="row__label" id="lenLabel">Minutes</span>
+        <div class="seg" id="lengths" role="radiogroup" aria-labelledby="lenLabel"></div>
+      </div>
+
+      <div class="row row--toggles">
+        <button type="button" class="toggle" id="soundBtn" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="toggle__wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>
+          <span>Sound</span>
+        </button>
+        <button type="button" class="toggle" id="vibeBtn" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path class="toggle__wave" d="M4.5 9v6M19.5 9v6"/></svg>
+          <span id="vibeLabel">Vibration</span>
+        </button>
+      </div>
+
+      <button type="button" class="begin" id="beginBtn">Begin</button>
+    </section>
+
+    <section class="controls" id="controls" aria-label="Session controls">
+      <button type="button" class="ctl" id="pauseBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ctl__pause"><path d="M8 5.5v13M16 5.5v13"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ctl__play"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        <span id="pauseLabel">Pause</span>
+      </button>
+      <button type="button" class="ctl ctl--quiet" id="stopBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg>
+        <span>Stop</span>
+      </button>
+    </section>
+  </main>
+
+  <dialog class="sheet" id="infoSheet" aria-labelledby="infoTitle">
+    <h2 class="sheet__title" id="infoTitle">Box breathing</h2>
+    <p class="sheet__rhythm" id="infoRhythm"></p>
+    <p class="sheet__body" id="infoAbout"></p>
+    <h3 class="sheet__sub">How to do it</h3>
+    <p class="sheet__body" id="infoHow"></p>
+    <p class="sheet__note">Breathe gently and never strain. If you feel dizzy, stop and breathe normally.</p>
+    <form method="dialog"><button class="begin begin--soft" value="close">Close</button></form>
+  </dialog>
+
+  <dialog class="sheet" id="doneSheet" aria-labelledby="doneTitle">
+    <h2 class="sheet__title" id="doneTitle">Session complete</h2>
+    <p class="sheet__body" id="doneBody"></p>
+    <p class="sheet__body sheet__muted" id="doneStreak"></p>
+    <form method="dialog"><button class="begin" value="close">Done</button></form>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>

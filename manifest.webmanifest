@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "Breathe: guided breathing",
+  "short_name": "Breathe",
+  "description": "Guided breathing to calm down, focus, or fall asleep.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1a26",
+  "theme_color": "#0d1a26",
+  "categories": ["health", "lifestyle", "medical"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Box breathing", "short_name": "Box", "description": "Start a box breathing session", "url": "./?start=box", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "4-7-8 Relax", "short_name": "Sleep", "description": "Start a 4-7-8 session for sleep", "url": "./?start=relax", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
